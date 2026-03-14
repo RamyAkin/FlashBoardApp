@@ -38,7 +38,7 @@ User
   id, name, email (unique), examDate?, dailyCardLimit, leaderboardOpt
 
 Module (belongs to User)
-  id, userId, name
+  id, userId, name, summary?
 
 Pdf (belongs to Module)
   id, moduleId, filename, fileHash (unique — dedup key)
@@ -61,7 +61,7 @@ Quiz (belongs to Module)
   id, moduleId, name
 
 Question (belongs to Quiz)
-  id, quizId, question, options (String[]), correctAnswer
+  id, quizId, question, options (String[]), correctAnswers (Int[]), isMultiSelect, explanation?
 
 Leaderboard (belongs to Quiz, created by User)
   -> LeaderboardSubscription (userId + leaderboardId, unique pair)
