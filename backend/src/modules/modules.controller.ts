@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Param, Body } from '@nestjs/common'
+import { Controller, Post, Get, Patch, Param, Body } from '@nestjs/common'
 import { ModulesService } from './modules.service'
 
 @Controller('modules')
@@ -25,5 +25,10 @@ export class ModulesController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.modulesService.findOne(id)
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() body: { name?: string; summary?: string }) {
+    return this.modulesService.update(id, body)
   }
 }

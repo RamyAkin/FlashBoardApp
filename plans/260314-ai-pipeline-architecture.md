@@ -36,6 +36,34 @@ Layer 3: SUB-AGENTS (one per PDF)
 **Important**: Claude Code agents cannot spawn sub-agents (no recursive Agent calls).
 The orchestrator is the sole spawner — it runs Layer 3 first, waits, then runs Layer 2.
 
+### Context Protection Strategy
+
+The core risk: when a sub-agent completes, its full output text returns into the
+orchestrator's context window. 20 sub-agents each returning pages of content would
+pollute the orchestrator just as badly as reading the PDFs directly. Mitigations:
+
+1. **File-only communication, one-liner responses.** Every sub-agent and sub-orchestrator
+   writes its full output to a JSON file. Its response to the orchestrator is strictly:
+   `"Done: wrote N flashcards, M quiz candidates to {filepath}"`. The orchestrator
+   never sees extraction content in its conversation — only confirmation messages.
+
+2. **Background execution.** Sub-agents launched with `run_in_background: true` return
+   a completion notification, not the full transcript. This is the primary mechanism
+   for preventing context bleed.
+
+3. **Layered file reads — never skip levels.** The orchestrator reads ONLY Layer 2
+   outputs (4-6 aggregated topic files). It never reads Layer 3 raw files directly.
+   Sub-orchestrators read Layer 3 files — that's their job. Each layer only consumes
+   from the layer directly below it.
+
+**Concrete orchestrator context budget:**
+- Module hint (if present): ~5 lines
+- PDF first pages (titles/TOCs): ~20 one-liners
+- Sub-agent completion messages: ~20 one-liners
+- Sub-orchestrator completion messages: ~4-6 one-liners
+- Final aggregated topic files: 4-6 files × ~2-5 pages each = ~12-30 pages
+- Total: orchestrator context stays under ~50 pages of actual content
+
 ### Image-heavy slides
 
 Some PDFs (especially Software Modeling with UML) are diagram-heavy. Claude Code's
@@ -152,7 +180,7 @@ model Module {
 }
 ```
 
-Migration pending: `cd backend && bun install && bunx prisma migrate dev --name question_multiselect_module_summary`
+Migration applied: `20260314154512_question_multiselect_module_summary`
 
 ## Persistence: API Calls + Seed Fixture
 
@@ -174,7 +202,8 @@ After POSTing, dump the full generated state to `./data/seeds/{module_name}_seed
 
 ### Step 1: Prepare inputs
 - Organize PDFs into `./data/pdfs/{module_name}/`
-- Place assignment brief in `./data/briefs/`
+- Optionally add a `hint.txt` per module dir with 3-5 lines of focus areas (NOT full
+  assignment briefs — those are mostly admin boilerplate with ~15% useful signal)
 
 ### Step 2: Build prompt templates
 - Sub-agent prompt (per-PDF extraction)
@@ -182,11 +211,15 @@ After POSTing, dump the full generated state to `./data/seeds/{module_name}_seed
 - Create in `./prompts/` for reuse across modules
 
 ### Step 3: Run pipeline (per module)
-- Orchestrator reads brief + PDF first pages
-- Groups into clusters, spawns sub-orchestrators
-- Sub-orchestrators spawn sub-agents (parallel within cluster)
-- Aggregation passes produce final outputs
-- Persistence pass POSTs to API
+1. Orchestrator reads assignment brief + PDF first pages (titles/TOCs only)
+2. Groups lectures into 4-6 topic clusters
+3. Spawns ALL Layer 3 sub-agents in parallel (background, batched ~5 at a time)
+   - Each reads one PDF, writes JSON to ./data/output/{module}/raw/, returns one-liner
+4. After all sub-agents complete: spawns Layer 2 sub-orchestrators in parallel (background)
+   - Each reads its cluster's raw JSONs, writes aggregated JSON to ./data/output/{module}/topics/
+5. Orchestrator reads ONLY the aggregated topic files (4-6 files)
+6. Final assembly: flashcards.json, quizzes.json, question_pool.json, summary.md
+7. Persistence pass: POST to backend API
 
 ### Step 4: Verify + seed
 - Spot-check flashcard quality and quiz question plausibility

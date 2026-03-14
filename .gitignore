@@ -137,3 +137,13 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# AI Pipeline data (PDFs are large, outputs are generated)
+data/pdfs/
+data/output/
+data/briefs/
+# Seeds ARE committed — teammates need them
+!data/seeds/
+
+# Bun
+bun.lock

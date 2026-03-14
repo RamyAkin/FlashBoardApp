@@ -18,6 +18,12 @@ export class ModulesService {
     })
   }
 
+  async update(id: string, data: { name?: string; summary?: string }) {
+    const module = await this.prisma.db.module.findUnique({ where: { id } })
+    if (!module) throw new NotFoundException(`Module ${id} not found`)
+    return this.prisma.db.module.update({ where: { id }, data })
+  }
+
   async findOne(id: string) {
     const module = await this.prisma.db.module.findUnique({
       where: { id },

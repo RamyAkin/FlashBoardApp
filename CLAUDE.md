@@ -10,23 +10,19 @@ Hackathon project (presentation in ~23h). AI-powered flashcard + quiz platform f
 
 ## Tech Stack
 
-- NestJS 11, TypeScript, Prisma 7, PostgreSQL 16 (via Docker Compose)
-- Node.js v22
+- NestJS 11, TypeScript, Prisma 6, PostgreSQL 16 (via Docker Compose)
+- Bun (package manager & runtime — NOT npm/npx, use bun/bunx)
 - Backend runs on `localhost:3000`
 
 ## Quick Start
 
 ```bash
-# Database
 docker compose up -d
-
-# Backend
-cd backend && npm install && npm run start:dev
-
-# Prisma
-cd backend && npx prisma migrate dev
-cd backend && npx prisma generate
-cd backend && npx prisma studio          # DB GUI on :5555
+cd backend && bun install && cp .env.example .env
+bunx prisma migrate dev
+bun run import-seed.ts          # load AI-generated seed data
+bun run start:dev               # http://localhost:3000
+bunx prisma studio              # DB GUI on :5555 (optional)
 ```
 
 PostgreSQL credentials: `flashboard` / `flashboard` / `flashboard` (user/pass/db), port 5432.
@@ -84,10 +80,8 @@ Output lands in `./data/output/` as JSON, then POSTed to backend API.
 
 ```
 POST /cards          — bulk create: { topicId, cards: [{front, back}] }
-POST /quizzes        — create quiz + questions (endpoint WIP)
-POST /pdfs/register  — register processed PDF
-POST /pdfs/check-cache — check by fileHash before reprocessing
-POST /chat context   — module summary for chatbot (endpoint WIP)
+POST /quizzes        — create quiz + nested questions
+PATCH /modules/:id   — update module summary for chatbot context
 ```
 
 ### AI Pipeline Rules
@@ -95,7 +89,7 @@ POST /chat context   — module summary for chatbot (endpoint WIP)
 - Sub-agents get focused, specific prompts — never dump full module context into one agent
 - Parallelize sub-agents aggressively to protect orchestrator context window
 - JSON files first, API persistence second — debug by inspecting files
-- ~25 quiz questions per module (~70% single-select, ~30% multi-select)
+- ~55 quiz questions per module across 3 quiz variants (~70% single-select, ~30% multi-select)
 - Flashcards focus on exam-relevant content and lecture-specific details
 - Max 20 PDFs per course module, 15-25 pages each
 - Three courses: Advanced Software Modeling, AI, Distributed Systems

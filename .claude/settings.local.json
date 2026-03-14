@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npx nest:*)",
       "Bash(npx tsc:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(bun run:*)",
+      "Bash(cd:*)"
     ]
   }
 }
