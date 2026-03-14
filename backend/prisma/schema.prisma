@@ -24,6 +24,7 @@ model Module {
   id        String    @id @default(uuid())
   userId    String
   name      String
+  summary   String?
   user      User      @relation(fields: [userId], references: [id])
   lectures  Lecture[]
   pdfs      Pdf[]
@@ -109,12 +110,14 @@ model Quiz {
 }
 
 model Question {
-  id            String   @id @default(uuid())
-  quizId        String
-  question      String
-  options       String[] // multiple choice options
-  correctAnswer String
-  quiz          Quiz     @relation(fields: [quizId], references: [id])
+  id             String   @id @default(uuid())
+  quizId         String
+  question       String
+  options        String[]
+  correctAnswers Int[]
+  isMultiSelect  Boolean  @default(false)
+  explanation    String?
+  quiz           Quiz     @relation(fields: [quizId], references: [id])
   createdAt     DateTime @default(now())
 }
 
