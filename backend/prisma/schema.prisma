@@ -1,13 +1,152 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model User {
+  id                    String                @id @default(uuid())
+  name                  String
+  email                 String                @unique
+  examDate              DateTime?
+  dailyCardLimit        Int                   @default(20)
+  leaderboardOpt        Boolean               @default(false)
+  createdAt             DateTime              @default(now())
+  modules               Module[]
+  createdLeaderboards   Leaderboard[]         @relation("LeaderboardCreator")
+  leaderboardSubscriptions LeaderboardSubscription[]
+  leaderboardScores     LeaderboardScore[]
+}
+
+model Module {
+  id        String    @id @default(uuid())
+  userId    String
+  name      String
+  user      User      @relation(fields: [userId], references: [id])
+  lectures  Lecture[]
+  pdfs      Pdf[]
+  cards     Card[]
+  quizzes   Quiz[]
+  createdAt DateTime  @default(now())
+}
+
+model Pdf {
+  id        String   @id @default(uuid())
+  moduleId  String
+  filename  String
+  fileHash  String   @unique
+  module    Module   @relation(fields: [moduleId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Lecture {
+  id        String   @id @default(uuid())
+  moduleId  String
+  name      String
+  module    Module   @relation(fields: [moduleId], references: [id])
+  topics    Topic[]
+  cards     Card[]
+  createdAt DateTime @default(now())
+}
+
+model Topic {
+  id        String   @id @default(uuid())
+  lectureId String
+  name      String
+  lecture   Lecture  @relation(fields: [lectureId], references: [id])
+  cards     Card[]
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id             String      @id @default(uuid())
+  moduleId       String
+  lectureId      String
+  topicId        String
+  front          String
+  back           String
+  stability      Float       @default(1)
+  retrievability Float       @default(1)
+  difficulty     Float       @default(0)
+  state          CardState   @default(NEW)
+  nextReview     DateTime    @default(now())
+  lastReview     DateTime?
+  lapseCount     Int         @default(0)
+  module         Module      @relation(fields: [moduleId], references: [id])
+  lecture        Lecture     @relation(fields: [lectureId], references: [id])
+  topic          Topic       @relation(fields: [topicId], references: [id])
+  reviewLogs     ReviewLog[]
+  createdAt      DateTime    @default(now())
+}
+
+enum CardState {
+  NEW
+  LEARNING
+  REVIEW
+  LAPSED
+}
+
+model ReviewLog {
+  id             String   @id @default(uuid())
+  cardId         String
+  rating         Int
+  retrievability Float
+  stability      Float
+  card           Card     @relation(fields: [cardId], references: [id])
+  timestamp      DateTime @default(now())
+}
+
+model Quiz {
+  id           String        @id @default(uuid())
+  moduleId     String
+  name         String
+  module       Module        @relation(fields: [moduleId], references: [id])
+  questions    Question[]
+  leaderboards Leaderboard[]
+  createdAt    DateTime      @default(now())
+}
+
+model Question {
+  id            String   @id @default(uuid())
+  quizId        String
+  question      String
+  options       String[] // multiple choice options
+  correctAnswer String
+  quiz          Quiz     @relation(fields: [quizId], references: [id])
+  createdAt     DateTime @default(now())
+}
+
+model Leaderboard {
+  id            String                    @id @default(uuid())
+  quizId        String
+  creatorId     String
+  name          String
+  quiz          Quiz                      @relation(fields: [quizId], references: [id])
+  creator       User                      @relation("LeaderboardCreator", fields: [creatorId], references: [id])
+  subscriptions LeaderboardSubscription[]
+  scores        LeaderboardScore[]
+  createdAt     DateTime                  @default(now())
+}
+
+model LeaderboardSubscription {
+  id            String      @id @default(uuid())
+  leaderboardId String
+  userId        String
+  leaderboard   Leaderboard @relation(fields: [leaderboardId], references: [id])
+  user          User        @relation(fields: [userId], references: [id])
+  joinedAt      DateTime    @default(now())
+
+  @@unique([leaderboardId, userId])
+}
+
+model LeaderboardScore {
+  id            String      @id @default(uuid())
+  leaderboardId String
+  userId        String
+  score         Int
+  achievedAt    DateTime    @default(now())
+  leaderboard   Leaderboard @relation(fields: [leaderboardId], references: [id])
+  user          User        @relation(fields: [userId], references: [id])
 }
