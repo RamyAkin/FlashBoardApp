@@ -5,7 +5,8 @@
       "Bash(npx tsc:*)",
       "Bash(find:*)",
       "Bash(bun run:*)",
-      "Bash(cd:*)"
+      "Bash(cd:*)",
+      "Bash(bunx tsc:*)"
     ]
   }
 }

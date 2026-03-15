@@ -10,7 +10,10 @@
       "Bash(cat:*)",
       "Bash(mkdir:*)",
       "Bash(curl localhost*)",
-      "WebFetch(domain:hostname)"
+      "WebFetch(domain:hostname)",
+      "WebFetch(localhost:*)",
+      "Write(data/output/**)",
+      "Write(/Users/leanderklinger/uni/hackathon/flashboard/data/output/**)"
     ]
   }
 }

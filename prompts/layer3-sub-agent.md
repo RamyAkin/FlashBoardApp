@@ -19,20 +19,36 @@ Write your output to: `{{output_path}}`
 
 ## Flashcard Quality Guidelines
 
-- Test understanding, not recall of trivia. "What is the purpose of X?" > "In what year was X introduced?"
+- **At least 60% of cards must target Apply/Analyze/Evaluate** (Bloom's taxonomy). "Given scenario X, which approach would you choose?" or "Why does X fail when Y happens?" — not "What is the definition of X?"
 - Back should be self-contained — readable without seeing the front.
 - If a diagram or image conveys key information, describe the concept it illustrates and create flashcards from that. Don't skip visual content.
 - For formulas: create cards that test understanding of components and when to apply, not just "what is the formula."
 - One concept per card. If a topic is complex, break into multiple cards.
 - Aim for 5-15 flashcards per topic depending on density.
 
+### Banned card patterns (DO NOT generate these)
+- "Who invented/created X?" / "When was X introduced?" — historical trivia
+- "What is X?" / "X is [textbook definition]" — unless the definition reveals non-obvious understanding
+- "Name three examples of X" — list recall
+- "What did [person] achieve in [year]?" — milestone trivia
+- "According to the lecture, what is...?" — slide citation
+
+### Preferred card patterns (aim for these)
+- "Why does X behave differently from Y?" — compare/contrast reasoning
+- "Given [scenario], which [approach/tool/pattern] would you choose and why?" — application
+- "What trade-off does X introduce?" — analysis of consequences
+- "What would happen if [step/component] were removed/changed?" — counterfactual reasoning
+- "A system exhibits [symptom]. What is the most likely cause?" — diagnosis from symptoms
+
 ## Quiz Question Quality Guidelines
 
 - 4 options per question. Exactly one correct for single-select, 2-3 correct for multi-select.
-- Wrong options should be plausible — drawn from related concepts, common confusions, or slight modifications of the correct answer.
+- Wrong options should be a mix: 1-2 plausible distractors (common misconceptions, related concepts) and 1-2 easier-to-eliminate options. This keeps questions fair — a student who understands the concept should be able to narrow it down confidently, not agonize over subtle wording differences.
 - ~70% single-select, ~30% multi-select.
-- Include an explanation field: briefly state WHY the correct answer(s) are correct.
+- Include an explanation field: briefly state WHY the correct answer(s) are correct AND why the best distractor is wrong.
 - Generate 5-10 questions per lecture (more if content is dense and testable, fewer if it's introductory/overview).
+- **Prefer scenario-based questions**: "A team deploys X and observes Y. What is the most likely cause?" over "What is X?"
+- **Never test dates, names, or milestones** unless directly exam-relevant.
 
 ## Slide-Specific Pitfalls
 

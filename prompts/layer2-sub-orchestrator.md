@@ -27,10 +27,17 @@ Lectures in this cluster: {{lecture_list}}
 When synthesizing, actively check for:
 - [ ] Duplicate flashcards across lectures (merge or pick best)
 - [ ] Quiz questions that are too similar (keep the better-worded one)
-- [ ] Quiz questions where ALL wrong answers are obviously wrong (fix: make distractors more plausible)
 - [ ] Flashcard backs that assume context from the front ("Yes, because..." → rewrite to be self-contained)
 - [ ] Unbalanced topic coverage in quiz questions (should be roughly proportional to topic importance)
 - [ ] Multi-select questions where it's ambiguous which answers are correct (tighten wording)
+
+### Recall card upgrade pass (CRITICAL)
+
+After dedup, scan all remaining flashcards. Any card that is pure definition recall ("What is X?" / "X is [definition]") or trivia ("Who invented X?", "When was X created?") must be either:
+1. **Upgraded** — rewrite the front to test understanding: "Why is X needed?", "What problem does X solve?", "How does X differ from Y?"
+2. **Dropped** — if the concept is too trivial to ask at an understanding level, remove it entirely.
+
+**Target**: no more than 30% of flashcards per topic should be definition-level. The rest should test application, comparison, trade-offs, or reasoning.
 
 ## Output JSON Schema
 
