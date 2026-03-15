@@ -10,7 +10,7 @@
       "Bash(cat:*)",
       "Bash(mkdir:*)",
       "Bash(curl localhost*)",
-      "WebFetch(localhost:*)"
+      "WebFetch(domain:hostname)"
     ]
   }
 }

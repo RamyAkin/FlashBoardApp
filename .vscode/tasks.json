@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start PostgreSQL",
+      "type": "shell",
+      "command": "open -a Docker && until docker info > /dev/null 2>&1; do sleep 1; done && docker compose up -d",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "/bin/zsh", "args": ["-l", "-c"] }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "bun run start:dev",
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "shell": { "executable": "/bin/zsh", "args": ["-l", "-c"] }
+      },
+      "isBackground": true,
+      "dependsOn": "Start PostgreSQL",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "backend"
+      },
+      "problemMatcher": {
+        "owner": "nestjs",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "file": 1,
+          "line": 1,
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting Nest application",
+          "endsPattern": "Nest application successfully started"
+        }
+      }
+    }
+  ]
+}

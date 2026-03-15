@@ -1,0 +1,6 @@
+{
+    "cmake.ignoreCMakeListsMissing": true,
+    "dart.debugSdkLibraries": false,
+    "dart.pauseIsolatesOnStart": false,
+    "dart.pauseIsolatesOnExitOrError": false
+}

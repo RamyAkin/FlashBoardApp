@@ -1,0 +1,85 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Backend: Start Dev Server",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "${env:HOME}/.bun/bin/bun",
+            "runtimeArgs": [
+                "run",
+                "start:dev"
+            ],
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal",
+            "preLaunchTask": "Start PostgreSQL",
+            "stopOnEntry": false,
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Flutter Run (iOS) - Debug Mode",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "00008140-000A2D0928E3C01C",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+        },
+        {
+            "name": "Flutter Run (iOS) - Release",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "00008140-000A2D0928E3C01C",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "Flutter Run (iOS Simulator) - Debug Mode",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "B4D8E09E-6634-4681-BBD3-1B2EDD41A792",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+        },
+        {
+            "name": "Flutter Run (iOS Simulator) - No Debug",
+            "request": "launch",
+            "type": "dart",
+            "noDebug": true,
+            "deviceId": "B4D8E09E-6634-4681-BBD3-1B2EDD41A792",
+            "program": "${workspaceFolder}/frontend/lib/main.dart"
+        },
+        {
+            "name": "Flutter Run (Chrome) - Debug Mode",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+        },
+        {
+            "name": "Flutter Run (Chrome) - No Debug",
+            "request": "launch",
+            "type": "dart",
+            "noDebug": true,
+            "deviceId": "chrome",
+            "program": "${workspaceFolder}/frontend/lib/main.dart"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack (Backend + iOS Simulator)",
+            "configurations": [
+                "Backend: Start Dev Server",
+                "Flutter Run (iOS Simulator) - No Debug"
+            ],
+            "stopAll": true
+        },
+        {
+            "name": "Full Stack (Backend + Chrome)",
+            "configurations": [
+                "Backend: Start Dev Server",
+                "Flutter Run (Chrome) - Debug Mode"
+            ],
+            "stopAll": true
+        }
+    ]
+}

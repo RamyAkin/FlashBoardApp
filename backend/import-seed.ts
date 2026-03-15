@@ -4,6 +4,7 @@ import { readFileSync } from 'fs'
 const prisma = new PrismaClient()
 
 async function main() {
+
   const seed = JSON.parse(readFileSync('../data/seeds/ai_seed.json', 'utf-8'))
 
   // Clear existing data in reverse dependency order
