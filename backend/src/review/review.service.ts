@@ -11,12 +11,15 @@ export class ReviewService {
 
     const card = await this.prisma.db.card.findUnique({
       where: { id: cardId },
-      include: { module: { include: { user: true } } },
     })
     if (!card) throw new NotFoundException(`Card ${cardId} not found`)
 
     const now = new Date()
-    const examDate = card.module.user.examDate
+    const nextExam = await this.prisma.db.exam.findFirst({
+      where: { moduleId: card.moduleId, date: { gt: now } },
+      orderBy: { date: 'asc' },
+    })
+    const examDate = nextExam?.date ?? null
 
     let { stability: s, difficulty } = card
     let newState: CardState
@@ -59,10 +62,13 @@ export class ReviewService {
       nextReview.setDate(nextReview.getDate() + Math.round(s))
     }
 
-    // Deadline-aware cap
+    // Deadline-aware cap — never schedule past the exam, but also never in the past
     if (examDate && nextReview > examDate) {
-      nextReview = new Date(examDate)
-      nextReview.setDate(nextReview.getDate() - 1)
+      const dayBeforeExam = new Date(examDate)
+      dayBeforeExam.setDate(dayBeforeExam.getDate() - 1)
+      const tomorrow = new Date(now)
+      tomorrow.setDate(tomorrow.getDate() + 1)
+      nextReview = dayBeforeExam > tomorrow ? dayBeforeExam : tomorrow
     }
 
     const [updatedCard] = await this.prisma.db.$transaction([

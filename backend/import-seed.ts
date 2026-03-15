@@ -17,20 +17,27 @@ async function main() {
   await prisma.leaderboard.deleteMany()
   await prisma.question.deleteMany()
   await prisma.quiz.deleteMany()
+  await prisma.exam.deleteMany()
   await prisma.pdf.deleteMany()
   await prisma.module.deleteMany()
   await prisma.user.deleteMany()
 
   // Insert in dependency order
-  for (const u of seed.users) {
+  const allUsers = [...seed.users, ...(seed.extraUsers ?? [])]
+  for (const u of allUsers) {
     await prisma.user.create({ data: u })
   }
-  console.log(`Users: ${seed.users.length}`)
+  console.log(`Users: ${allUsers.length}`)
 
   for (const m of seed.modules) {
     await prisma.module.create({ data: m })
   }
   console.log(`Modules: ${seed.modules.length}`)
+
+  for (const e of seed.exams ?? []) {
+    await prisma.exam.create({ data: e })
+  }
+  console.log(`Exams: ${seed.exams?.length ?? 0}`)
 
   for (const l of seed.lectures) {
     await prisma.lecture.create({ data: l })
@@ -56,6 +63,21 @@ async function main() {
     await prisma.question.create({ data: q })
   }
   console.log(`Questions: ${seed.questions?.length ?? 0}`)
+
+  for (const lb of seed.leaderboards ?? []) {
+    await prisma.leaderboard.create({ data: lb })
+  }
+  console.log(`Leaderboards: ${seed.leaderboards?.length ?? 0}`)
+
+  for (const sub of seed.leaderboardSubscriptions ?? []) {
+    await prisma.leaderboardSubscription.create({ data: sub })
+  }
+  console.log(`Subscriptions: ${seed.leaderboardSubscriptions?.length ?? 0}`)
+
+  for (const score of seed.leaderboardScores ?? []) {
+    await prisma.leaderboardScore.create({ data: score })
+  }
+  console.log(`Scores: ${seed.leaderboardScores?.length ?? 0}`)
 
   console.log('Seed import complete!')
   await prisma.$disconnect()

@@ -4,7 +4,6 @@
       "id": "3a249fe3-7aac-4d0d-b2b7-6bbe1238adfd",
       "name": "Demo Student",
       "email": "demo@flashboard.ai",
-      "examDate": null,
       "dailyCardLimit": 20,
       "leaderboardOpt": false,
       "createdAt": "2026-03-14T16:52:19.046Z"
@@ -4950,5 +4949,71 @@
       "explanation": "GANs, VAEs, and Diffusion Models are generative model architectures. CNNs are primarily used for discriminative tasks.",
       "createdAt": "2026-03-14T17:17:41.021Z"
     }
+  ],
+  "exams": [
+    {
+      "id": "b1a2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6",
+      "moduleId": "a5e5cb3a-9d37-48c9-a052-414aeb477e3f",
+      "date": "2026-06-20T09:00:00.000Z",
+      "description": "AI Final Exam — Covers all lectures",
+      "createdAt": "2026-03-14T18:00:00.000Z"
+    }
+  ],
+  "extraUsers": [
+    {
+      "id": "u0000001-aaaa-bbbb-cccc-000000000001",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@uni.ac.uk",
+      "dailyCardLimit": 25,
+      "leaderboardOpt": true,
+      "createdAt": "2026-03-10T08:00:00.000Z"
+    },
+    {
+      "id": "u0000002-aaaa-bbbb-cccc-000000000002",
+      "name": "Max Berger",
+      "email": "max.berger@uni.ac.uk",
+      "dailyCardLimit": 20,
+      "leaderboardOpt": true,
+      "createdAt": "2026-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "u0000003-aaaa-bbbb-cccc-000000000003",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@uni.ac.uk",
+      "dailyCardLimit": 30,
+      "leaderboardOpt": true,
+      "createdAt": "2026-03-10T10:00:00.000Z"
+    },
+    {
+      "id": "u0000004-aaaa-bbbb-cccc-000000000004",
+      "name": "Tom Wallace",
+      "email": "tom.wallace@uni.ac.uk",
+      "dailyCardLimit": 15,
+      "leaderboardOpt": true,
+      "createdAt": "2026-03-10T11:00:00.000Z"
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": "lb000001-aaaa-bbbb-cccc-000000000001",
+      "quizId": "43422024-8acf-46ab-8b57-e513c8d0884f",
+      "creatorId": "3a249fe3-7aac-4d0d-b2b7-6bbe1238adfd",
+      "name": "AI Comprehensive — Class Leaderboard",
+      "createdAt": "2026-03-14T19:00:00.000Z"
+    }
+  ],
+  "leaderboardSubscriptions": [
+    { "id": "ls000001-0001", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "3a249fe3-7aac-4d0d-b2b7-6bbe1238adfd" },
+    { "id": "ls000001-0002", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000001-aaaa-bbbb-cccc-000000000001" },
+    { "id": "ls000001-0003", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000002-aaaa-bbbb-cccc-000000000002" },
+    { "id": "ls000001-0004", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000003-aaaa-bbbb-cccc-000000000003" },
+    { "id": "ls000001-0005", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000004-aaaa-bbbb-cccc-000000000004" }
+  ],
+  "leaderboardScores": [
+    { "id": "lsc00001-0001", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000001-aaaa-bbbb-cccc-000000000001", "score": 47 },
+    { "id": "lsc00001-0002", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000003-aaaa-bbbb-cccc-000000000003", "score": 44 },
+    { "id": "lsc00001-0003", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "3a249fe3-7aac-4d0d-b2b7-6bbe1238adfd", "score": 41 },
+    { "id": "lsc00001-0004", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000002-aaaa-bbbb-cccc-000000000002", "score": 38 },
+    { "id": "lsc00001-0005", "leaderboardId": "lb000001-aaaa-bbbb-cccc-000000000001", "userId": "u0000004-aaaa-bbbb-cccc-000000000004", "score": 33 }
   ]
 }

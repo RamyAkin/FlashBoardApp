@@ -31,10 +31,13 @@ PostgreSQL credentials: `flashboard` / `flashboard` / `flashboard` (user/pass/db
 
 ```
 User
-  id, name, email (unique), examDate?, dailyCardLimit, leaderboardOpt
+  id, name, email (unique), dailyCardLimit, leaderboardOpt
 
 Module (belongs to User)
   id, userId, name, summary?
+
+Exam (belongs to Module)
+  id, moduleId, date, description?
 
 Pdf (belongs to Module)
   id, moduleId, filename, fileHash (unique — dedup key)
@@ -60,6 +63,7 @@ Question (belongs to Quiz)
   id, quizId, question, options (String[]), correctAnswers (Int[]), isMultiSelect, explanation?
 
 Leaderboard (belongs to Quiz, created by User)
+  id, quizId, creatorId, name
   -> LeaderboardSubscription (userId + leaderboardId, unique pair)
   -> LeaderboardScore (userId, leaderboardId, score)
 ```
@@ -82,6 +86,10 @@ Output lands in `./data/output/` as JSON, then POSTed to backend API.
 POST /cards          — bulk create: { topicId, cards: [{front, back}] }
 POST /quizzes        — create quiz + nested questions
 PATCH /modules/:id   — update module summary for chatbot context
+POST /exams          — { moduleId, date, description? }
+GET  /exams/module/:moduleId — list exams for a module
+PATCH /exams/:id     — update exam date/description
+DELETE /exams/:id    — remove an exam
 ```
 
 ### AI Pipeline Rules
@@ -114,7 +122,7 @@ flashboard/
 - **PDF dedup**: `Pdf.fileHash` (unique) — same PDF uploaded by different students only generates cards once
 - **Write-once questions**: AI pipeline posts Questions once, never regenerated
 - **Chatbot context**: reads pre-compressed markdown summary per Module, not raw PDFs
-- **Spaced repetition**: simplified SM-2, deadline-aware (uses `User.examDate`)
+- **Spaced repetition**: simplified SM-2, deadline-aware (uses next upcoming `Exam.date` per module)
 - **Leaderboard**: scoped to a specific Quiz, not global
 
 ## Working Conventions

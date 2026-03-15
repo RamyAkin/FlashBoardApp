@@ -31,7 +31,15 @@ export class ReviewQueueService {
     })
 
     // 3. New cards — up to daily budget
-    const newCardLimit = this.calcDailyNewLimit(user.dailyCardLimit, user.examDate)
+    let nextExamDate: Date | null = null
+    if (moduleId) {
+      const nextExam = await this.prisma.db.exam.findFirst({
+        where: { moduleId, date: { gt: now } },
+        orderBy: { date: 'asc' },
+      })
+      nextExamDate = nextExam?.date ?? null
+    }
+    const newCardLimit = this.calcDailyNewLimit(user.dailyCardLimit, nextExamDate)
     const newCards = await this.prisma.db.card.findMany({
       where: { ...baseWhere, state: CardState.NEW },
       orderBy: { createdAt: 'asc' },

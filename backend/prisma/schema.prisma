@@ -11,7 +11,6 @@ model User {
   id                    String                @id @default(uuid())
   name                  String
   email                 String                @unique
-  examDate              DateTime?
   dailyCardLimit        Int                   @default(20)
   leaderboardOpt        Boolean               @default(false)
   createdAt             DateTime              @default(now())
@@ -31,7 +30,17 @@ model Module {
   pdfs      Pdf[]
   cards     Card[]
   quizzes   Quiz[]
+  exams     Exam[]
   createdAt DateTime  @default(now())
+}
+
+model Exam {
+  id          String   @id @default(uuid())
+  moduleId    String
+  date        DateTime
+  description String?
+  module      Module   @relation(fields: [moduleId], references: [id])
+  createdAt   DateTime @default(now())
 }
 
 model Pdf {
