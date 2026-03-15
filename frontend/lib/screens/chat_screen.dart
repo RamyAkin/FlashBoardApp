@@ -66,110 +66,110 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: GestureDetector(
-              onTap: () => ref.read(chatModuleExpandedProvider.notifier).state =
-                  !isExpanded,
-              child: FrostedGlass(
-                shape: const StadiumBorder(),
-                tintColor: AppColors.cardBg.withValues(alpha: 0.6),
-                borderColor: AppColors.accent.withValues(alpha: 0.4),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999),
-                    color: AppColors.cardBg,
-                    border: Border.all(
-                      color: AppColors.accent.withOpacity(0.4),
-                      width: 1.5,
+          if (widget.moduleId != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: GestureDetector(
+                onTap: () => ref.read(chatModuleExpandedProvider.notifier).state =
+                    !isExpanded,
+                child: FrostedGlass(
+                  shape: const StadiumBorder(),
+                  tintColor: AppColors.cardBg.withValues(alpha: 0.6),
+                  borderColor: AppColors.accent.withValues(alpha: 0.4),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999),
+                      color: AppColors.cardBg,
+                      border: Border.all(
+                        color: AppColors.accent.withOpacity(0.4),
+                        width: 1.5,
+                      ),
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          widget.moduleId == null ? 'All' : module?.name ?? widget.moduleId ?? '',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 17,
-                              ),
-                        ),
-                      ),
-                      AnimatedRotation(
-                        turns: isExpanded ? 0.5 : 0,
-                        duration: const Duration(milliseconds: 200),
-                        child: Container(
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.textLight.withValues(alpha: 0.12),
-                          ),
-                          child: const Icon(
-                            Icons.expand_more,
-                            color: AppColors.textLight,
-                            size: 20,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            module?.name ?? widget.moduleId ?? '',
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 17,
+                                ),
                           ),
                         ),
-                      ),
-                    ],
+                        AnimatedRotation(
+                          turns: isExpanded ? 0.5 : 0,
+                          duration: const Duration(milliseconds: 200),
+                          child: Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.textLight.withValues(alpha: 0.12),
+                            ),
+                            child: const Icon(
+                              Icons.expand_more,
+                              color: AppColors.textLight,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            height: isExpanded ? 130 : 0,
-            padding: const EdgeInsets.only(left: 36, top: 8),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  for (final subtopic in (widget.moduleId != null
-                      ? (ref.watch(lecturesProvider(widget.moduleId!)).when(
-                            data: (ls) => ls.map((l) => l.name).toList(),
-                            loading: () => <String>[],
-                            error: (_, __) => <String>[],
-                          ))
-                      : <String>[]))
-                    GestureDetector(
-                      onTap: () =>
-                          ref.read(selectedSubtopicProvider.notifier).state =
-                              subtopic,
-                      child: Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.only(bottom: 4, right: 20),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: selectedSubtopic == subtopic
-                              ? AppColors.accent.withOpacity(0.2)
-                              : Colors.transparent,
-                          border: Border.all(
+          if (widget.moduleId != null)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              height: isExpanded ? 130 : 0,
+              padding: const EdgeInsets.only(left: 36, top: 8),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    for (final subtopic in ref.watch(lecturesProvider(widget.moduleId!)).when(
+                          data: (ls) => ls.map((l) => l.name).toList(),
+                          loading: () => <String>[],
+                          error: (_, __) => <String>[],
+                        ))
+                      GestureDetector(
+                        onTap: () =>
+                            ref.read(selectedSubtopicProvider.notifier).state =
+                                subtopic,
+                        child: Container(
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(bottom: 4, right: 20),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
                             color: selectedSubtopic == subtopic
-                                ? AppColors.accent.withOpacity(0.4)
+                                ? AppColors.accent.withOpacity(0.2)
                                 : Colors.transparent,
+                            border: Border.all(
+                              color: selectedSubtopic == subtopic
+                                  ? AppColors.accent.withOpacity(0.4)
+                                  : Colors.transparent,
+                            ),
+                          ),
+                          child: Text(
+                            '-> $subtopic',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  fontSize: 13,
+                                  color: AppColors.textLight,
+                                ),
                           ),
                         ),
-                        child: Text(
-                          '-> $subtopic',
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                fontSize: 13,
-                                color: AppColors.textLight,
-                              ),
-                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),

@@ -13,7 +13,6 @@ class FlashBottomNav extends StatelessWidget {
     final items = <_NavItem>[
       const _NavItem('Home', Icons.home, '/home'),
       const _NavItem('Modules', Icons.folder_open, '/modules'),
-      const _NavItem('Chat', Icons.chat_bubble_outline, '/chat'),
       const _NavItem('Leaderboard', Icons.emoji_events_outlined, '/leaderboard'),
       const _NavItem('Profile', Icons.person_outline, '/profile'),
     ];
@@ -71,11 +70,11 @@ class FlashBottomNav extends StatelessWidget {
   }
 
   String _activePath(String location) {
-    if (location.startsWith('/chat')) return '/chat';
     if (location.startsWith('/leaderboard')) return '/leaderboard';
     if (location.startsWith('/profile')) return '/profile';
     if (location.startsWith('/modules')) return '/modules';
     if (location.startsWith('/flashcard')) return '/modules';
+    if (location.startsWith('/quiz')) return '/home';
     return '/home';
   }
 }

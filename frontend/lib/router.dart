@@ -10,6 +10,7 @@ import 'screens/login_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/quiz_select_screen.dart';
 
 final appRouter = GoRouter(
       routes: [
@@ -41,9 +42,13 @@ final appRouter = GoRouter(
           ),
         ),
         GoRoute(
-          path: '/quiz/:moduleId',
+          path: '/quiz-select',
+          builder: (context, state) => const QuizSelectScreen(),
+        ),
+        GoRoute(
+          path: '/quiz/:quizId',
           builder: (context, state) => QuizScreen(
-            moduleId: state.pathParameters['moduleId']!,
+            quizId: state.pathParameters['quizId']!,
           ),
         ),
         GoRoute(

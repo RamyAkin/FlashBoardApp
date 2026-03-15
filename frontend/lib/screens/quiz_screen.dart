@@ -5,44 +5,39 @@ import '../services/quiz_service.dart';
 import '../theme/app_colors.dart';
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.moduleId});
+  const QuizScreen({super.key, required this.quizId});
 
-  final String moduleId;
+  final String quizId;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  late Future<List<ApiQuiz>> _quizzesFuture;
+  late Future<ApiQuiz> _quizFuture;
 
   @override
   void initState() {
     super.initState();
-    // Load the list first to get the first quiz ID, then fetch full quiz with questions
-    _quizzesFuture = QuizService.getByModule(widget.moduleId).then((quizzes) async {
-      if (quizzes.isEmpty) return quizzes;
-      final full = await QuizService.getOne(quizzes.first.id);
-      return [full, ...quizzes.skip(1)];
-    });
+    _quizFuture = QuizService.getOne(widget.quizId);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: FutureBuilder<List<ApiQuiz>>(
-        future: _quizzesFuture,
+      body: FutureBuilder<ApiQuiz>(
+        future: _quizFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(color: AppColors.accent),
             );
           }
-          if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
-            return _emptyState(context, 'No quizzes available yet');
+          if (snapshot.hasError || !snapshot.hasData) {
+            return _emptyState(context, 'Quiz not found');
           }
-          final quiz = snapshot.data!.first;
+          final quiz = snapshot.data!;
           if (quiz.questions.isEmpty) {
             return _emptyState(context, 'No questions available yet');
           }

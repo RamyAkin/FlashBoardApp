@@ -37,7 +37,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: GestureDetector(
-                  onTap: _showQuizModeSheet,
+                  onTap: () => context.push('/quiz-select'),
                   child: FrostedGlass(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
@@ -395,18 +395,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  void _showQuizModeSheet() {
-    final userId = ref.read(userIdProvider);
-    if (userId == null) return;
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return QuizModeSheet(userId: userId);
-      },
-    );
-  }
 }
 
 class ModuleListCard extends StatelessWidget {
